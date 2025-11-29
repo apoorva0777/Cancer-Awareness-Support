@@ -1,0 +1,265 @@
+/* src/App.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+/* Move global font and background to the App container so it fills the page correctly */
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: #f9f9fb;
+}
+
+
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(90, 90, 90, 0.6)),
+    url("./assets/image.png") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+/* Layout: hero content uses a two-column layout on wide screens so we can show the highlighted quote */
+:root{
+  --accent: #e91e63;
+  --accent-2: #c2185b;
+  --glass: rgba(255,255,255,0.06);
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+  align-items: start;
+  animation: fadeUp 700ms cubic-bezier(.2,.9,.2,1) both;
+}
+
+.hero-text { text-align: left; }
+.hero-text h1 { font-size: 3.2rem; margin-bottom: 0.6rem; text-shadow: 0 6px 28px rgba(0,0,0,0.6); }
+.hero-text p { font-size: 1.05rem; margin-bottom: 1.2rem; color: rgba(255,255,255,0.92); }
+
+.cta-button {
+  display: inline-block;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: white;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 8px 30px rgba(201, 30, 91, 0.22);
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.cta-button:hover { transform: translateY(-3px); opacity: 0.98; }
+.cta-button:focus { outline: 3px solid rgba(255,255,255,0.12); }
+
+.cta-button.animate-pulse { animation-name: pulse; animation-duration: 1600ms; animation-delay: 1200ms; animation-iteration-count: 2; animation-timing-function: ease-in-out; }
+
+/* Highlighted Quote Card */
+.quote-box {
+  display: block;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  color: #fff;
+  padding: 1.4rem 1.2rem;
+  border-radius: 16px;
+  max-width: 100%;
+  text-align: left;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-left: 4px solid rgba(233,30,99,0.95);
+  transform-origin: center;
+}
+
+.quote-box blockquote { margin: 0; }
+.quote-box::before {
+  content: "“";
+  font-size: 3.2rem;
+  line-height: 1;
+  color: rgba(255,255,255,0.12);
+  position: relative;
+  top: 6px;
+  margin-right: 8px;
+}
+
+.quote-text { font-size: 1.05rem; line-height: 1.45; color: #fff; font-weight: 500; }
+.quote-author { margin-top: 0.7rem; font-size: 0.95rem; color: rgba(255,220,220,0.95); font-weight: 700; }
+
+.quote-controls { display: flex; justify-content: flex-end; margin-top: 0.6rem; }
+.quote-refresh { background: rgba(255,255,255,0.08); color: #fff; border: none; padding: 0.45rem 0.8rem; border-radius: 10px; cursor: pointer; font-weight: 700; transition: background 0.18s, transform 0.12s; }
+.quote-refresh:hover { background: rgba(255,255,255,0.12); transform: translateY(-2px); }
+.quote-loading, .quote-error { color: #fff; opacity: 0.95; }
+
+/* Fade in main sections */
+.contact-section { opacity: 0; transform: translateY(12px); animation: fadeUp 700ms ease-out both; animation-delay: 200ms; }
+.footer { opacity: 0; transform: translateY(8px); animation: fadeUp 700ms ease-out both; animation-delay: 300ms; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-content, .hero-text h1, .hero-text p, .cta-button, .contact-section, .footer, .quote-box { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 980px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-text { order: 1; }
+  .quote-box { order: 2; margin-top: 1rem; }
+  .hero-text h1 { font-size: 2.6rem; }
+}
+
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.intro h2 {
+  font-size: 2.5rem;
+  color: #e91e63;
+  margin-bottom: 1rem;
+}
+
+.intro p {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  color: #555;
+}
+
+/* Contact */
+.contact-section {
+  background: white;
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contact-section h2 {
+  text-align: center;
+  color: #e91e63;
+  margin-bottom: 0.5rem;
+}
+
+.contact-section > p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #e91e63;
+}
+
+.submit-button {
+  background: #e91e63;
+  color: white;
+  border: none;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.submit-button:hover {
+  background: #c2185b;
+}
+
+.success-message {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+/* Footer */
+.footer {
+  background: #333;
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.9rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.5rem; }
+  .hero p { font-size: 1.1rem; }
+  .contact-section { padding: 2rem 1.5rem; }
+}
